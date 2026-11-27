@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ритм — привычки, питание, тренировки и планер</title>
+<meta name="description" content="«Ритм» — личное приложение на каждый день: привычки, питание, тренировки, планер, вес и замеры. Один аккаунт, синхронизация между устройствами. Бесплатно, для Android.">
+<meta name="theme-color" content="#0B0D12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Ритм — привычки, питание, тренировки и планер">
+<meta property="og:description" content="Всё на каждый день в одном месте. Один аккаунт, синхронизация между устройствами. Бесплатно, для Android.">
+<!-- ЗАМЕНИТЬ: когда будет адрес сайта, добавьте сюда <meta property="og:url" content="https://..."> и og:image -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B0D12'/%3E%3Cpath d='M4 17h6l3-9 5 16 3-7h7' fill='none' stroke='%23C6FF3D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Варианты слогана:
+  1. Весь день — в одном ритме.
+  2. Привычки, еда, тренировки — в одном месте.
+  3. Поймайте свой ритм.
+  Выбран №1: коротко, говорит и про название, и про суть («всё в одном»).
+-->
+<style>
+:root{--bg:#0B0D12;--c1:#141821;--c2:#1C2230;--line:#232A3A;--tx:#F2F5FA;--mu:#9AA4B5;--lime:#C6FF3D;--cy:#35E0FF;--mg:#FF4FD8;--am:#FFB02E;--vi:#B48CFF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--tx);font:500 16px/1.6 Manrope,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:8px}
+.w{width:min(1120px,100% - 32px);margin-inline:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+p.lead{color:var(--mu);max-width:56ch}
+section{padding:56px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:16px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--c1)}
+.btn.main{background:var(--lime);color:#0B0D12;border-color:var(--lime);box-shadow:0 0 28px #C6FF3D33}
+.btn.main:hover{box-shadow:0 0 36px #C6FF3D55}
+.btn:hover{border-color:var(--mu)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:5;background:#0B0D12e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{color:var(--lime);width:28px;height:28px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:8px 12px;border-radius:12px;color:var(--mu);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--tx);background:var(--c1)}
+/* hero */
+.hero{padding:40px 0 24px;display:grid;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,10vw,68px);margin-bottom:16px}
+.hero h1 span{display:block;color:var(--lime);text-shadow:0 0 32px #C6FF3D40}
+.hero p.lead{font-size:18px;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin-top:16px;color:var(--mu);font-size:14px}
+/* phone */
+.demo{display:grid;justify-items:center;gap:16px}
+.phone{width:min(300px,100%);aspect-ratio:9/18.5;border-radius:42px;padding:10px;background:linear-gradient(160deg,#2a3250,#141821);border:1px solid #2c3550;box-shadow:0 0 80px #35E0FF1f,0 30px 60px #0008}
+.screen{height:100%;border-radius:32px;background:var(--bg);overflow:hidden;position:relative}
+.scr{display:none;height:100%;padding:34px 16px 16px;flex-direction:column;gap:10px}
+.scr.on{display:flex}
+.scr::before{content:"";position:absolute;top:10px;left:50%;width:70px;height:6px;margin-left:-35px;border-radius:9px;background:var(--line)}
+.scr b{font-size:18px}
+.row{display:flex;align-items:center;gap:10px;background:var(--c1);border:1px solid var(--line);border-radius:16px;padding:12px}
+.dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--k,var(--lime));flex:none}
+.bar{height:8px;border-radius:9px;background:var(--c2);flex:1;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--p,60%);background:var(--k,var(--lime));border-radius:9px}
+.ring{width:110px;height:110px;border-radius:50%;margin:6px auto;background:conic-gradient(var(--lime) 0 68%,var(--c2) 0);display:grid;place-items:center;box-shadow:0 0 30px #C6FF3D22}
+.ring::after{content:"68%";width:84px;height:84px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.cap{margin-top:auto;text-align:center;font-size:12px;color:var(--mu);border:1px dashed var(--line);border-radius:12px;padding:8px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tabs button{font:inherit;font-weight:700;font-size:14px;color:var(--mu);background:var(--c1);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs button[aria-selected=true]{color:#0B0D12;background:var(--lime);border-color:var(--lime)}
+/* features */
+.grid{display:grid;gap:16px;margin-top:32px}
+.card{background:var(--c1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card .ic{width:44px;height:44px;padding:10px;border-radius:14px;color:var(--k);background:var(--c2);box-shadow:0 0 22px color-mix(in srgb,var(--k) 22%,transparent);margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--mu);font-size:15px}
+/* steps */
+ol{list-style:none;padding:0;display:grid;gap:12px;margin-top:28px;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;background:var(--c1);border:1px solid var(--line);border-radius:20px;padding:18px}
+ol li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:12px;background:var(--lime);color:#0B0D12;font-weight:800;display:grid;place-items:center}
+ol b{display:block;font-size:17px}
+ol span{color:var(--mu);font-size:15px}
+/* download */
+.dl{background:linear-gradient(135deg,var(--c2),var(--c1));border:1px solid var(--line);border-radius:28px;padding:32px 24px;text-align:center}
+.dl .cta{justify-content:center;margin-top:24px}
+.soon{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:16px;border:1px dashed var(--mu);color:var(--mu);font-weight:700}
+/* faq */
+details{background:var(--c1);border:1px solid var(--line);border-radius:18px;padding:0 18px;margin-top:12px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mu);padding-bottom:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mu);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a:hover{color:var(--tx)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.hero{grid-template-columns:1.1fr .9fr;padding-top:64px}.grid{grid-template-columns:repeat(3,1fr)}section{padding:80px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-habit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M12 7c-2-2-6-1-6 3 0 4 3 9 6 9s6-5 6-9c0-4-4-5-6-3Z"/><path d="M12 7c0-2 1-3 3-4"/></symbol>
+<symbol id="i-gym" viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><path d="M4 9h16M4 9l2 10h12l2-10M12 9V5M9 5h6"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 18 12-12"/></symbol>
+<symbol id="i-steps" viewBox="0 0 24 24"><path d="M8 4c2 0 3 2 3 5s-1 4-3 4-3-1-3-3 1-6 3-6ZM16 11c2 0 3 2 3 5s-1 5-3 5-3-1-3-3 1-7 3-7Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2ZM12 6v14"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-2M4 4v4h4M4 16a8 8 0 0 0 14 2M20 20v-4h-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header>
+<div class="w">
+<a class="logo" href="#top" aria-label="Ритм — в начало"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h5l2.5-7 4 13 2.5-6H22"/></svg>Ритм</a>
+<nav aria-label="Разделы">
+<a href="#features">Возможности</a><a href="#install">Установка</a><a href="#download">Скачать</a><a href="#faq">Вопросы</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="w hero">
+<div>
+<h1>Весь день — <span>в одном ритме</span></h1>
+<p class="lead">Привычки, питание, тренировки и планер в одном приложении. Один аккаунт, данные сами синхронизируются между устройствами. Бесплатно.</p>
+<div class="cta">
+<a class="btn main" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать для Android</a>
+<a class="btn" href="#features">Возможности</a>
+</div>
+<p class="note">Сейчас — только Android. На iPhone пока нет.</p>
+</div>
+
+<div class="demo">
+<div class="phone"><div class="screen" id="screens">
+<!-- ЗАМЕНИТЬ: вместо каждой CSS-заглушки вставьте <img src="assets/screens/ИМЯ.png" alt="Описание экрана" width="..." height="..."> и удалите содержимое панели -->
+<div class="scr on" id="s0" role="tabpanel" aria-label="Главный экран">
+<b>Сегодня</b>
+<div class="ring" role="img" aria-label="Пример: 68% целей за день"></div>
+<div class="row"><span class="dot"></span><span class="bar"><i style="--p:70%"></i></span></div>
+<div class="row"><span class="dot" style="--k:var(--cy)"></span><span class="bar"><i style="--p:40%;--k:var(--cy)"></i></span></div>
+<div class="cap">Место для скриншота:<br>assets/screens/home.png</div>
+</div>
+<div class="scr" id="s1" role="tabpanel" aria-label="Привычки">
+<b>Привычки</b>
+<div class="row"><span class="dot"></span><span class="bar"><i style="--p:90%"></i></span></div>
+<div class="row"><span class="dot" style="--k:var(--mg)"></span><span class="bar"><i style="--p:55%;--k:var(--mg)"></i></span></div>
+<div class="row"><span class="dot" style="--k:var(--am)"></span><span class="bar"><i style="--p:30%;--k:var(--am)"></i></span></div>
+<div class="cap">Место для скриншота:<br>assets/screens/habits.png</div>
+</div>
+<div class="scr" id="s2" role="tabpanel" aria-label="Питание">
+<b>Питание</b>
+<div class="row"><span class="bar"><i style="--p:75%;--k:var(--am)"></i></span></div>
+<div class="row"><span class="bar"><i style="--p:50%;--k:var(--cy)"></i></span></div>
+<div class="row"><span class="bar"><i style="--p:35%;--k:var(--mg)"></i></span></div>
+<div class="cap" style="margin-top:auto">Место для скриншота:<br>assets/screens/food.png</div>
+</div>
+<div class="scr" id="s3" role="tabpanel" aria-label="Тренировки">
+<b>Тренировка</b>
+<div class="row"><span class="bar"><i style="--p:80%;--k:var(--vi)"></i></span></div>
+<div class="row"><span class="bar"><i style="--p:60%;--k:var(--vi)"></i></span></div>
+<div class="row"><span class="bar"><i style="--p:45%;--k:var(--vi)"></i></span></div>
+<div class="cap">Место для скриншота:<br>assets/screens/workout.png</div>
+</div>
+<div class="scr" id="s4" role="tabpanel" aria-label="Планер">
+<b>Планер</b>
+<div class="row"><span class="dot" style="--k:var(--cy)"></span><span class="bar"><i style="--p:100%;--k:var(--cy)"></i></span></div>
+<div class="row"><span class="dot" style="--k:var(--lime)"></span><span class="bar"><i style="--p:65%"></i></span></div>
+<div class="row"><span class="dot" style="--k:var(--am)"></span><span class="bar"><i style="--p:25%;--k:var(--am)"></i></span></div>
+<div class="cap">Место для скриншота:<br>assets/screens/planner.png</div>
+</div>
+</div></div>
+<div class="tabs" role="tablist" aria-label="Экраны приложения">
+<button role="tab" aria-selected="true" aria-controls="s0">Главная</button>
+<button role="tab" aria-selected="false" aria-controls="s1">Привычки</button>
+<button role="tab" aria-selected="false" aria-controls="s2">Питание</button>
+<button role="tab" aria-selected="false" aria-controls="s3">Тренировки</button>
+<button role="tab" aria-selected="false" aria-controls="s4">Планер</button>
+</div>
+</div>
+</div>
+
+<section id="features"><div class="w">
+<h2>Всё нужное — в одном приложении</h2>
+<p class="lead">Не нужно держать пять программ. Открыли «Ритм» и сделали всё за день.</p>
+<div class="grid">
+<article class="card" style="--k:var(--lime)"><svg class="ic" aria-hidden="true"><use href="#i-habit"/></svg><h3>Привычки</h3><p>Свои привычки с целями: разы, минуты, часы, шаги, километры, миллилитры, стаканы, страницы. Отмечайте прогресс за день, следите за серией дней. Смотрите списком или таблицей.</p></article>
+<article class="card" style="--k:var(--am)"><svg class="ic" aria-hidden="true"><use href="#i-food"/></svg><h3>Питание</h3><p>Калории и БЖУ. В базе больше 600 блюд и продуктов, магазинные ищутся в интернет-базе, свои блюда можно добавить. Норму калорий приложение рассчитает.</p></article>
+<article class="card" style="--k:var(--vi)"><svg class="ic" aria-hidden="true"><use href="#i-gym"/></svg><h3>Тренировки</h3><p>Свои программы и около 400 упражнений: тренажёры, гантели, гири, турник, кор, предплечья. Вес и повторы по подходам, график весов за месяц, таймер отдыха и таймер раундов для бокса с гонгом.</p></article>
+<article class="card" style="--k:var(--cy)"><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><h3>Планер</h3><p>Дела на день, неделю, месяц и год. Категории, значки, длительность. Дела на сегодня видны сразу на главном экране.</p></article>
+<article class="card" style="--k:var(--mg)"><svg class="ic" aria-hidden="true"><use href="#i-body"/></svg><h3>Вес и замеры</h3><p>Ежедневный вес, талия, грудь, бёдра и другие замеры. Среднее за неделю, динамика и забавное сравнение веса с животными.</p></article>
+<article class="card" style="--k:var(--lime)"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg><h3>Счётчики отказа</h3><p>Сколько дней без курения, алкоголя, сладкого. Если сорвались — счётчик сбросится, и серия начнётся заново.</p></article>
+<article class="card" style="--k:var(--cy)"><svg class="ic" aria-hidden="true"><use href="#i-steps"/></svg><h3>Шаги</h3><p>Счётчик шагов всегда под рукой.</p></article>
+<article class="card" style="--k:var(--am)"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h3>Стих дня и молитвы</h3><p>Стих дня из Евангелия и православные молитвы, в том числе «Отче наш» на церковнославянском и Символ веры.</p></article>
+<article class="card" style="--k:var(--vi)"><svg class="ic" aria-hidden="true"><use href="#i-sync"/></svg><h3>Один аккаунт</h3><p>Данные синхронизируются между устройствами. Есть профиль, смена пароля и полное удаление аккаунта и данных прямо из приложения.</p></article>
+</div>
+</div></section>
+
+<section id="install"><div class="w">
+<h2>Как установить на Android</h2>
+<p class="lead">Займёт пару минут.</p>
+<ol>
+<li><div><b>Скачайте APK</b><span>Нажмите кнопку «Скачать APK» ниже.</span></div></li>
+<li><div><b>Разрешите установку</b><span>Включите для браузера установку из неизвестных источников. Телефон сам предложит это сделать.</span></div></li>
+<li><div><b>Откройте файл</b><span>Найдите скачанный файл и нажмите «Установить».</span></div></li>
+<li><div><b>Создайте аккаунт</b><span>Зарегистрируйтесь и заведите первую привычку.</span></div></li>
+</ol>
+</div></section>
+
+<section id="download"><div class="w">
+<div class="dl">
+<h2>Скачать «Ритм»</h2>
+<p class="lead" style="margin-inline:auto">Бесплатно. Для телефонов на Android.</p>
+<div class="cta">
+<!-- ЗАМЕНИТЬ: вставьте ссылку на APK вместо href="#download" -->
+<a class="btn main" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg>Скачать APK</a>
+<span class="soon">RuStore: скоро</span>
+</div>
+</div>
+</div></section>
+
+<section id="faq"><div class="w" style="max-width:760px">
+<h2>Частые вопросы</h2>
+<details><summary>Это бесплатно?</summary><p>Да, приложение бесплатное.</p></details>
+<details><summary>Где хранятся мои данные?</summary><p>В вашем аккаунте. Благодаря этому они синхронизируются между вашими устройствами.</p></details>
+<details><summary>Как удалить аккаунт?</summary><p>В приложении откройте Профиль и нажмите «Удалить аккаунт и все данные».</p></details>
+<details><summary>Нужен ли интернет?</summary><p>Да, он нужен для синхронизации данных.</p></details>
+<details><summary>На каких устройствах работает?</summary><p>На Android. Для iPhone версии пока нет.</p></details>
+</div></section>
+</main>
+
+<footer><div class="w">
+<span>© <span id="y">2026</span> Ритм</span>
+<a href="privacy/">Политика конфиденциальности</a>
+<!-- ЗАМЕНИТЬ: ВАШ_EMAIL на свою почту (в тексте и в mailto) -->
+<a href="mailto:ВАШ_EMAIL">ВАШ_EMAIL</a>
+</div></footer>
+
+<script>
+(function(){
+var t=document.querySelectorAll('.tabs button'),p=document.querySelectorAll('.scr');
+t.forEach(function(b,i){b.addEventListener('click',function(){
+t.forEach(function(x,j){x.setAttribute('aria-selected',i===j);p[j].classList.toggle('on',i===j)})})});
+document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
